@@ -1,0 +1,66 @@
+{% block content %}
+{% load static %}
+
+{% include 'header.html' %}
+
+
+     
+
+
+            <!-- Contact Start -->
+            <div class="contact wow fadeInUp">
+                <div class="container">
+                    <div class="section-header text-center">
+                        <p>Get In Touch</p>
+                        <h2>Update Library Detail</h2>
+                    </div>
+                    <center>
+                        <div class="col-md-6">
+                            <div class="contact-form">
+                                <div id="success"></div>
+                                <form action="updatelibdetails/{{result.id}}" method="post" id="contactForm" novalidate="novalidate">
+                                    {% csrf_token %}
+                                    <div class="control-group">
+                                        <label for="">Addmission Number</label>
+                                        <input type="text" class="form-control" id="name" name="add_no" placeholder="" readonly value="{{result.add_no}}" required="required" data-validation-required-message="Please enter your name" />
+                                        <p class="help-block text-danger"></p>
+                                    </div>
+                                    <div class="control-group">
+                                        <input type="text" class="form-control" id="email" name="s_id" placeholder="Your Email" hidden value="{{result.s_id}}" required="required" data-validation-required-message="Please enter your email" />
+                                        <p class="help-block text-danger"></p>
+                                    </div>
+                                   
+                                  
+                                    <div class="control-group">
+                                        <label for="">Library Card No</label>
+                                        <input type="text" class="form-control" id="password" name="library_cardno" placeholder="Library Card Number" value="{{result.library_cardno}}" required="required" data-validation-required-message="Please enter a Password" />
+                                        <p class="help-block text-danger"></p>
+                                    </div>
+                                    <div class="control-group">
+                                        <label for="">Books Taken</label>
+                                        <input type="text" class="form-control" id="password" name="books_taken" placeholder="Books Taken" required="required" value="{{result.books_taken}}"  data-validation-required-message="Please enter a Password" />
+                                        <p class="help-block text-danger"></p>
+                                    </div>
+                                   
+                                    <div class="control-group">
+                                        <label for="">Last date for Return</label>
+                                        <input type="text" class="form-control" id="dob" name="lastdate" placeholder="Contact Number" required="required" value="{{result.lastdate}}"data-validation-required-message="Please enter a DOB" />
+                                        <p class="help-block text-danger"></p>
+                                    </div>
+                                    
+                                    <div>
+                                        <button class="btn" type="submit" id="sendMessageButton">Submit</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </center>
+                </div>
+            </div>
+            <!-- Contact End -->
+
+
+
+            {% include 'footer.html' %}
+
+            {% endblock %}

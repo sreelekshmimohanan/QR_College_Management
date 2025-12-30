@@ -1,0 +1,49 @@
+{% block content %}
+{% load static %}
+
+{% include 'header.html' %}
+<style>
+    th{
+        color: rgb(8, 43, 79);
+        background-color:#fdbe33;
+    }
+    td{
+        background-color: beige;
+    }
+</style>
+
+            <!-- Contact Start -->
+            <div class="section-header text-center">
+                 
+                <p>Student</p>
+                <h2>Fee Details</h2>
+            </div>
+            <br>
+            <!-- Contact Start -->
+      
+                        <table class="table table-bordered" width="">
+                                    <tr>
+                                    <th>Student Name</th>
+                                    <th>Addmission Number</th>
+                                   
+                                    <th>QR</th>
+                                    <th>Pay Fee</th>
+                                    </tr>
+                                    {% for i in result %}
+                                    <tr>
+                                    <td>{{i.s_id}}</td>
+                                    <td>{{i.add_no}}</td>
+                                   
+                                    <td><a href="fee_qrgenerate/{{i.id}}" class='btn btn-warning'>View QR</a></td>
+                                    <td><a href="payfee/{{i.id}}" class='btn btn-warning'>Pay</a></td>
+                                    </tr>
+                                    {% endfor %}
+                                    </table>
+                         
+            <!-- Contact End -->
+
+
+
+            {% include 'footer.html' %}
+
+            {% endblock %}

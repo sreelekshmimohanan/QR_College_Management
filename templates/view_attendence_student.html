@@ -1,0 +1,51 @@
+{% block content %}
+{% load static %}
+
+{% include 'header.html' %}
+<style>
+    th{
+        color: rgb(8, 43, 79);
+        background-color:#fdbe33;
+    }
+    td{
+        background-color: beige;
+    }
+</style>
+
+            <!-- Contact Start -->
+            <div class="section-header text-center">
+                 
+                <p>Student</p>
+                <h2>Attendance Details</h2>
+            </div>
+            <br>
+            <!-- Contact Start -->
+      
+                        <table class="table table-bordered" width="">
+                                    <tr>
+                                    <th>Student Name</th>
+                                    <th>Addmission Number</th>
+                                    <th>Month</th>
+                                    <th>Days Present</th>
+                                    <th>Days Absent</th>
+                                   
+                                    </tr>
+                                    {% for i in result %}
+                                    <tr>
+                                    <td>{{i.s_id}}</td>
+                                    <td>{{i.add_no}}</td>
+                                    <td>{{i.month}}</td>
+                                    <td>{{i.total_days_present}}</td>
+                                    <td>{{i.total_days_absent}}</td>
+                                   
+                                    </tr>
+                                    {% endfor %}
+                                    </table>
+                         
+            <!-- Contact End -->
+
+
+
+            {% include 'footer.html' %}
+
+            {% endblock %}
